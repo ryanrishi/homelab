@@ -27,6 +27,9 @@ spec:
       # Data disks are dedicated to Longhorn, not shared with the OS
       storageReservedPercentageForDefaultDisk: 10
       concurrentAutomaticEngineUpgradePerNodeLimit: 1
+    # nfsOptions replaces Longhorn's default mount options, so actimeo=1 is restated
+    defaultBackupStore:
+      backupTarget: nfs://${NFS_SERVER_IP}:/volume1/longhorn-backups?nfsOptions=nfsvers=4.1,actimeo=1
     metrics:
       serviceMonitor:
         enabled: true
