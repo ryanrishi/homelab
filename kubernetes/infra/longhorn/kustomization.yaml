@@ -9,3 +9,4 @@ resources:
   - release.yaml
   - storageclass-single.yaml
   - recurringjob-config-snapshot.yaml
+  - recurringjob-config-backup.yaml

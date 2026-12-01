@@ -1,0 +1,29 @@
+---
+# Off-cluster backups of the config group to the NAS backup target. Never add the default
+# group here: Longhorn puts every volume without recurring-job labels in it, including the
+# Prometheus TSDB and Loki.
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: config-backup-daily
+  namespace: longhorn-system
+spec:
+  task: backup
+  cron: "0 10 * * *"
+  retain: 14
+  concurrency: 1
+  groups:
+    - config
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: config-backup-weekly
+  namespace: longhorn-system
+spec:
+  task: backup
+  cron: "0 11 * * 0"
+  retain: 8
+  concurrency: 1
+  groups:
+    - config

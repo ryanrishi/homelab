@@ -76,3 +76,17 @@ spec:
             description: >-
               Node {{ $labels.node }} is unschedulable to Longhorn. New volumes and replica
               rebuilds will not be placed here.
+
+        - alert: LonghornBackupStale
+          expr: >-
+            longhorn_volume_last_backup_at > 0
+            and (time() - longhorn_volume_last_backup_at) > 2 * 86400
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: Longhorn volume {{ $labels.pvc_namespace }}/{{ $labels.pvc }} has no recent backup
+            description: >-
+              The last successful backup of volume {{ $labels.volume }} is more than two
+              days old. Check the backup target, the config-backup recurring jobs, and the
+              volume's recurring-job labels.
