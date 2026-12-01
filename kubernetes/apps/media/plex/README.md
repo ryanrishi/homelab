@@ -202,8 +202,10 @@ there are already instant.
 `media-tv` and `media-movies` are mounted **readOnly** at `/media/tv` and `/media/movies`, so
 imports appear in Plex with no copy. `plex-versions` is mounted **writable** at
 `/media/plex-versions` — readOnly media mounts otherwise break Optimized Versions, which default
-to writing `Plex Versions/` beside the source file. `/transcode` is capped at 3Gi (it is an
-`emptyDir` on the 20G node root disk, and was previously unbounded).
+to writing `Plex Versions/` beside the source file. `/transcode` is its own `longhorn-single` PVC,
+outside the `config` group, so transcode segments never reach snapshots or backups. Plex's
+"Transcoder temporary directory" setting must point at `/transcode`; when it is empty, Plex
+writes sessions into the config volume.
 
 In the Plex UI, add the new folders to the **existing** libraries — do not create new ones, or you
 lose watch history:

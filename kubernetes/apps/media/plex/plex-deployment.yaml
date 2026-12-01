@@ -91,8 +91,8 @@ spec:
           persistentVolumeClaim:
             claimName: plex-config
         - name: transcode
-          emptyDir:
-            sizeLimit: 3Gi
+          persistentVolumeClaim:
+            claimName: plex-transcode
         - name: media
           persistentVolumeClaim:
             claimName: plex-library
