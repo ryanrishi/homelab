@@ -16,7 +16,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: home-operations/flate/action@v0.8.1
+      - uses: home-operations/flate/action@v0.8.2
         with:
           cache: "true"
 
