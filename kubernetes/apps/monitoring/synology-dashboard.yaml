@@ -1056,7 +1056,7 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "-rate(storageIONWrittenX{nas=\"$nas\"}[5m])",
+              "expr": "rate(storageIONWrittenX{nas=\"$nas\"}[5m])",
               "legendFormat": "{{storageIODevice}} write"
             }
           ],
@@ -1069,7 +1069,20 @@ data:
                 "lineWidth": 1
               }
             },
-            "overrides": []
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": ".* (write|out)$"
+                },
+                "properties": [
+                  {
+                    "id": "custom.transform",
+                    "value": "negative-Y"
+                  }
+                ]
+              }
+            ]
           },
           "options": {
             "legend": {
@@ -1116,7 +1129,7 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "-rate(storageIOWrites{nas=\"$nas\"}[5m])",
+              "expr": "rate(storageIOWrites{nas=\"$nas\"}[5m])",
               "legendFormat": "{{storageIODevice}} write"
             }
           ],
@@ -1129,7 +1142,20 @@ data:
                 "lineWidth": 1
               }
             },
-            "overrides": []
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": ".* (write|out)$"
+                },
+                "properties": [
+                  {
+                    "id": "custom.transform",
+                    "value": "negative-Y"
+                  }
+                ]
+              }
+            ]
           },
           "options": {
             "legend": {
@@ -1470,7 +1496,7 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "-rate(ifHCOutOctets{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m]) * 8",
+              "expr": "rate(ifHCOutOctets{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m]) * 8",
               "legendFormat": "{{ifName}} out"
             }
           ],
@@ -1483,7 +1509,20 @@ data:
                 "lineWidth": 1
               }
             },
-            "overrides": []
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": ".* (write|out)$"
+                },
+                "properties": [
+                  {
+                    "id": "custom.transform",
+                    "value": "negative-Y"
+                  }
+                ]
+              }
+            ]
           },
           "options": {
             "legend": {
@@ -1530,7 +1569,7 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "-rate(ifHCOutUcastPkts{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
+              "expr": "rate(ifHCOutUcastPkts{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
               "legendFormat": "{{ifName}} out"
             }
           ],
@@ -1543,7 +1582,20 @@ data:
                 "lineWidth": 1
               }
             },
-            "overrides": []
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": ".* (write|out)$"
+                },
+                "properties": [
+                  {
+                    "id": "custom.transform",
+                    "value": "negative-Y"
+                  }
+                ]
+              }
+            ]
           },
           "options": {
             "legend": {
