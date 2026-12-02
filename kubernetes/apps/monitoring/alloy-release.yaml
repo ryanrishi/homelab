@@ -37,6 +37,11 @@ spec:
     alloy:
       # Host-backed so file positions survive a pod restart
       storagePath: /var/lib/alloy
+      extraPorts:
+        - name: syslog
+          port: 1514
+          targetPort: 1514
+          protocol: TCP
       # Read pod logs from the node filesystem (no pods/log RBAC needed)
       mounts:
         varlog: true
@@ -163,6 +168,33 @@ spec:
                   detected_level = "level",
                 }
               }
+            }
+          }
+
+          loki.source.syslog "nas" {
+            listener {
+              address  = "0.0.0.0:1514"
+              protocol = "tcp"
+              labels   = { job = "syslog" }
+            }
+            relabel_rules = loki.relabel.syslog.rules
+            forward_to    = [loki.write.default.receiver]
+          }
+
+          loki.relabel "syslog" {
+            forward_to = []
+
+            rule {
+              source_labels = ["__syslog_message_hostname"]
+              target_label  = "host"
+            }
+            rule {
+              source_labels = ["__syslog_message_app_name"]
+              target_label  = "app"
+            }
+            rule {
+              source_labels = ["__syslog_message_severity"]
+              target_label  = "level"
             }
           }
 

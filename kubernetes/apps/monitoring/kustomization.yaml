@@ -15,3 +15,7 @@ resources:
   - alloy-release.yaml
   - blackbox-release.yaml
   - pihole-dashboard.yaml
+  - snmp-exporter-auth.sops.yaml
+  - snmp-exporter-release.yaml
+  - synology-rules.yaml
+  - alloy-syslog-service.yaml

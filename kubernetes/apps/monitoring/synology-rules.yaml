@@ -1,0 +1,77 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: synology
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: synology
+      rules:
+        - alert: SynologyMetricsMissing
+          expr: absent(systemStatus{nas="hangar"})
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: No SNMP metrics from hangar
+            description: >-
+              Prometheus has no Synology metrics from hangar. The NAS is down, SNMP is off, or the
+              SNMPv3 credentials in snmp-exporter-auth no longer match DSM.
+
+        - alert: SynologySystemFailed
+          expr: systemStatus != 1 or powerStatus != 1 or systemFanStatus != 1 or cpuFanStatus != 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.nas }} reports a system, power, or fan failure"
+            description: A status value is {{ $value }} (1 is normal). Check Storage Manager and Info Center in DSM.
+
+        - alert: SynologyRaidDegraded
+          # 11 = degraded, 12 = crashed
+          expr: raidStatus == 11 or raidStatus == 12
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.nas }}: {{ $labels.raidName }} is degraded or crashed"
+            description: raidStatus is {{ $value }}. Replace the failed disk before another fails.
+
+        - alert: SynologyDiskFailing
+          # diskStatus: 4 = system partition failed, 5 = crashed. diskHealthStatus: 1 = normal.
+          expr: diskStatus >= 4 or diskHealthStatus > 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.nas }}: {{ $labels.diskID }} is unhealthy"
+            description: A disk status value is {{ $value }}. Check Storage Manager in DSM.
+
+        - alert: SynologyVolumeFull
+          expr: 100 * (1 - raidFreeSize{raidName=~"Volume.*"} / raidTotalSize{raidName=~"Volume.*"}) > 85
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.nas }}: {{ $labels.raidName }} is {{ $value | printf \"%.0f\" }}% full"
+            description: Hyper Backup and borg fail when the volume fills. Prune or expand.
+
+        - alert: SynologyDiskHot
+          expr: diskTemperature > 55
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.nas }}: {{ $labels.diskID }} is {{ $value }}°C"
+            description: Check the fans and the airflow around the NAS.
+
+        - alert: SynologySystemHot
+          expr: temperature > 65
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.nas }} system temperature is {{ $value }}°C"
+            description: Check the fans and the airflow around the NAS.

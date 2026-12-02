@@ -93,6 +93,7 @@ spec:
         type: LoadBalancer
         annotations:
           metallb.io/loadBalancerIPs: 192.168.4.234
+          metallb.io/allow-shared-ip: monitoring
 
       resources:
         requests:
