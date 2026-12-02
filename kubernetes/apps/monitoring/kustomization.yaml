@@ -18,4 +18,5 @@ resources:
   - snmp-exporter-auth.sops.yaml
   - snmp-exporter-release.yaml
   - synology-rules.yaml
+  - synology-dashboard.yaml
   - alloy-syslog-service.yaml
