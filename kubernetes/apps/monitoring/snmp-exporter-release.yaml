@@ -45,7 +45,8 @@ spec:
       params:
         - name: hangar
           target: ${NFS_SERVER_IP}
-          auth: synology_v3
+          auth:
+            - synology_v3
           module:
             - synology
             - system
