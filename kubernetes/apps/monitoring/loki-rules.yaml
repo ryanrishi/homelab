@@ -43,3 +43,43 @@ data:
                 Home Assistant could not set up an integration at startup, so its entities are
                 unavailable until it loads. Check the logs with
                 {namespace="home-assistant", container="home-assistant"} |= "Setup failed for".
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loki-rules-hyper-backup
+  namespace: monitoring
+  labels:
+    loki_rule: "true"
+data:
+  hyper-backup.yaml: |
+    groups:
+      - name: hyper-backup
+        rules:
+          - alert: HyperBackupFailed
+            expr: >-
+              sum by (host, task) (count_over_time({job="syslog", app="Hyper_Backup"}
+                |~ "(?i)fail|partially|error|exception|cancel"
+                | regexp `\[(?P<task>[^\]\[]+)\] [A-Z]` [1h])) > 0
+            labels:
+              severity: warning
+            annotations:
+              summary: "Hyper Backup task {{ $labels.task }} on {{ $labels.host }} did not finish cleanly"
+              description: >-
+                Check the task in Hyper Backup, and the logs with
+                {job="syslog", app="Hyper_Backup"}.
+          - alert: HyperBackupStale
+            expr: >-
+              sum by (host, task) (count_over_time({job="syslog", app="Hyper_Backup"}
+                | regexp `\[(?P<task>[^\]\[]+)\] [A-Z]` [7d]))
+              unless
+              sum by (host, task) (count_over_time({job="syslog", app="Hyper_Backup"}
+                |= "finished successfully"
+                | regexp `\[(?P<task>[^\]\[]+)\] [A-Z]` [26h]))
+            labels:
+              severity: warning
+            annotations:
+              summary: "Hyper Backup task {{ $labels.task }} on {{ $labels.host }} has not succeeded in 26 hours"
+              description: >-
+                The task ran in the last 7 days but has no successful run in the last 26 hours.
+                Check it in Hyper Backup.

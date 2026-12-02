@@ -62,12 +62,25 @@ data:
       "panels": [
         {
           "id": 1,
+          "type": "row",
+          "title": "Status",
+          "collapsed": false,
+          "gridPos": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 1
+          },
+          "panels": []
+        },
+        {
+          "id": 2,
           "type": "stat",
           "title": "System",
           "gridPos": {
             "x": 0,
-            "y": 0,
-            "w": 4,
+            "y": 1,
+            "w": 3,
             "h": 4
           },
           "datasource": {
@@ -84,17 +97,9 @@ data:
               "expr": "max(systemStatus{nas=\"$nas\"}) * max(powerStatus{nas=\"$nas\"}) * max(systemFanStatus{nas=\"$nas\"}) * max(cpuFanStatus{nas=\"$nas\"})"
             }
           ],
-          "options": {
-            "colorMode": "background",
-            "graphMode": "none",
-            "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ]
-            }
-          },
           "fieldConfig": {
             "defaults": {
+              "unit": "none",
               "mappings": [
                 {
                   "type": "value",
@@ -125,16 +130,27 @@ data:
               }
             },
             "overrides": []
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "textMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": ""
+            }
           }
         },
         {
-          "id": 2,
+          "id": 3,
           "type": "stat",
           "title": "RAID",
           "gridPos": {
-            "x": 4,
-            "y": 0,
-            "w": 4,
+            "x": 3,
+            "y": 1,
+            "w": 3,
             "h": 4
           },
           "datasource": {
@@ -151,17 +167,9 @@ data:
               "expr": "max(raidStatus{nas=\"$nas\"})"
             }
           ],
-          "options": {
-            "colorMode": "background",
-            "graphMode": "none",
-            "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ]
-            }
-          },
           "fieldConfig": {
             "defaults": {
+              "unit": "none",
               "mappings": [
                 {
                   "type": "value",
@@ -200,16 +208,27 @@ data:
               }
             },
             "overrides": []
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "textMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": ""
+            }
           }
         },
         {
-          "id": 3,
+          "id": 4,
           "type": "stat",
           "title": "Disks",
           "gridPos": {
-            "x": 8,
-            "y": 0,
-            "w": 4,
+            "x": 6,
+            "y": 1,
+            "w": 3,
             "h": 4
           },
           "datasource": {
@@ -226,17 +245,9 @@ data:
               "expr": "max(diskStatus{nas=\"$nas\"}) * max(diskHealthStatus{nas=\"$nas\"})"
             }
           ],
-          "options": {
-            "colorMode": "background",
-            "graphMode": "none",
-            "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ]
-            }
-          },
           "fieldConfig": {
             "defaults": {
+              "unit": "none",
               "mappings": [
                 {
                   "type": "value",
@@ -267,16 +278,27 @@ data:
               }
             },
             "overrides": []
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "textMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": ""
+            }
           }
         },
         {
-          "id": 4,
+          "id": 5,
           "type": "gauge",
           "title": "Volume used",
           "gridPos": {
-            "x": 12,
-            "y": 0,
-            "w": 4,
+            "x": 9,
+            "y": 1,
+            "w": 3,
             "h": 4
           },
           "datasource": {
@@ -290,12 +312,14 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "100 * (1 - sum(raidFreeSize{nas=\"$nas\",raidName=~\"Volume.*\"}) / sum(raidTotalSize{nas=\"$nas\",raidName=~\"Volume.*\"}))"
+              "expr": "100 * (1 - sum(raidFreeSize{raidName=~\"Volume.*\",nas=\"$nas\"}) / sum(raidTotalSize{raidName=~\"Volume.*\",nas=\"$nas\"}))"
             }
           ],
           "fieldConfig": {
             "defaults": {
               "unit": "percent",
+              "min": 0,
+              "max": 100,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -312,9 +336,7 @@ data:
                     "value": 85
                   }
                 ]
-              },
-              "min": 0,
-              "max": 100
+              }
             },
             "overrides": []
           },
@@ -327,13 +349,13 @@ data:
           }
         },
         {
-          "id": 5,
+          "id": 6,
           "type": "gauge",
           "title": "System temp",
           "gridPos": {
-            "x": 16,
-            "y": 0,
-            "w": 4,
+            "x": 12,
+            "y": 1,
+            "w": 3,
             "h": 4
           },
           "datasource": {
@@ -353,6 +375,8 @@ data:
           "fieldConfig": {
             "defaults": {
               "unit": "celsius",
+              "min": 0,
+              "max": 80,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -369,9 +393,7 @@ data:
                     "value": 65
                   }
                 ]
-              },
-              "min": 0,
-              "max": 80
+              }
             },
             "overrides": []
           },
@@ -384,13 +406,13 @@ data:
           }
         },
         {
-          "id": 6,
+          "id": 7,
           "type": "gauge",
           "title": "Hottest disk",
           "gridPos": {
-            "x": 20,
-            "y": 0,
-            "w": 4,
+            "x": 15,
+            "y": 1,
+            "w": 3,
             "h": 4
           },
           "datasource": {
@@ -410,6 +432,8 @@ data:
           "fieldConfig": {
             "defaults": {
               "unit": "celsius",
+              "min": 0,
+              "max": 70,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -426,9 +450,7 @@ data:
                     "value": 55
                   }
                 ]
-              },
-              "min": 0,
-              "max": 70
+              }
             },
             "overrides": []
           },
@@ -441,61 +463,14 @@ data:
           }
         },
         {
-          "id": 7,
-          "type": "timeseries",
-          "title": "CPU",
-          "gridPos": {
-            "x": 0,
-            "y": 4,
-            "w": 12,
-            "h": 8
-          },
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${prometheus}"
-          },
-          "targets": [
-            {
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${prometheus}"
-              },
-              "expr": "max(cpuUtilization{nas=\"$nas\"})",
-              "legendFormat": "cpu"
-            }
-          ],
-          "fieldConfig": {
-            "defaults": {
-              "unit": "percent",
-              "custom": {
-                "fillOpacity": 10,
-                "showPoints": "never"
-              },
-              "min": 0,
-              "max": 100
-            },
-            "overrides": []
-          },
-          "options": {
-            "legend": {
-              "displayMode": "list",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi"
-            }
-          }
-        },
-        {
           "id": 8,
-          "type": "timeseries",
-          "title": "Memory",
+          "type": "stat",
+          "title": "DSM",
           "gridPos": {
-            "x": 12,
-            "y": 4,
-            "w": 12,
-            "h": 8
+            "x": 18,
+            "y": 1,
+            "w": 3,
+            "h": 4
           },
           "datasource": {
             "type": "prometheus",
@@ -508,39 +483,113 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "max(memUtilization{nas=\"$nas\"})",
-              "legendFormat": "memory"
+              "expr": "max by (version) (version{nas=\"$nas\"})"
             }
           ],
           "fieldConfig": {
             "defaults": {
-              "unit": "percent",
-              "custom": {
-                "fillOpacity": 10,
-                "showPoints": "never"
-              },
-              "min": 0,
-              "max": 100
+              "unit": "none"
             },
             "overrides": []
           },
           "options": {
-            "legend": {
-              "displayMode": "list",
-              "placement": "bottom"
-            },
-            "tooltip": {
-              "mode": "multi"
+            "colorMode": "none",
+            "graphMode": "none",
+            "textMode": "name",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": ""
             }
           }
         },
         {
           "id": 9,
-          "type": "timeseries",
-          "title": "Network",
+          "type": "stat",
+          "title": "DSM update",
+          "gridPos": {
+            "x": 21,
+            "y": 1,
+            "w": 3,
+            "h": 4
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "max(upgradeAvailable{nas=\"$nas\"})"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "mappings": [
+                {
+                  "type": "value",
+                  "options": {
+                    "1": {
+                      "text": "Available",
+                      "color": "orange"
+                    },
+                    "2": {
+                      "text": "Up to date",
+                      "color": "green"
+                    }
+                  }
+                }
+              ],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "textMode": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": ""
+            }
+          }
+        },
+        {
+          "id": 10,
+          "type": "row",
+          "title": "CPU and memory",
+          "collapsed": false,
           "gridPos": {
             "x": 0,
-            "y": 12,
+            "y": 5,
+            "w": 24,
+            "h": 1
+          },
+          "panels": []
+        },
+        {
+          "id": 11,
+          "type": "timeseries",
+          "title": "CPU",
+          "gridPos": {
+            "x": 0,
+            "y": 6,
             "w": 12,
             "h": 8
           },
@@ -555,8 +604,8 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "rate(ifHCInOctets{nas=\"$nas\",ifName!~\"lo|sit.*|docker.*\"}[5m]) * 8",
-              "legendFormat": "{{ifName}} in"
+              "expr": "100 * rate(ssCpuRawUser{nas=\"$nas\"}[5m]) / (rate(ssCpuRawUser{nas=\"$nas\"}[5m]) + rate(ssCpuRawNice{nas=\"$nas\"}[5m]) + rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) + rate(ssCpuRawWait{nas=\"$nas\"}[5m]) + rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) + rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) + rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) + rate(ssCpuRawIdle{nas=\"$nas\"}[5m]))",
+              "legendFormat": "User"
             },
             {
               "refId": "B",
@@ -564,38 +613,427 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "-rate(ifHCOutOctets{nas=\"$nas\",ifName!~\"lo|sit.*|docker.*\"}[5m]) * 8",
-              "legendFormat": "{{ifName}} out"
+              "expr": "100 * rate(ssCpuRawNice{nas=\"$nas\"}[5m]) / (rate(ssCpuRawUser{nas=\"$nas\"}[5m]) + rate(ssCpuRawNice{nas=\"$nas\"}[5m]) + rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) + rate(ssCpuRawWait{nas=\"$nas\"}[5m]) + rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) + rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) + rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) + rate(ssCpuRawIdle{nas=\"$nas\"}[5m]))",
+              "legendFormat": "Nice"
+            },
+            {
+              "refId": "C",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "100 * rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) / (rate(ssCpuRawUser{nas=\"$nas\"}[5m]) + rate(ssCpuRawNice{nas=\"$nas\"}[5m]) + rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) + rate(ssCpuRawWait{nas=\"$nas\"}[5m]) + rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) + rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) + rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) + rate(ssCpuRawIdle{nas=\"$nas\"}[5m]))",
+              "legendFormat": "System"
+            },
+            {
+              "refId": "D",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "100 * rate(ssCpuRawWait{nas=\"$nas\"}[5m]) / (rate(ssCpuRawUser{nas=\"$nas\"}[5m]) + rate(ssCpuRawNice{nas=\"$nas\"}[5m]) + rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) + rate(ssCpuRawWait{nas=\"$nas\"}[5m]) + rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) + rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) + rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) + rate(ssCpuRawIdle{nas=\"$nas\"}[5m]))",
+              "legendFormat": "IOWait"
+            },
+            {
+              "refId": "E",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "100 * rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) / (rate(ssCpuRawUser{nas=\"$nas\"}[5m]) + rate(ssCpuRawNice{nas=\"$nas\"}[5m]) + rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) + rate(ssCpuRawWait{nas=\"$nas\"}[5m]) + rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) + rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) + rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) + rate(ssCpuRawIdle{nas=\"$nas\"}[5m]))",
+              "legendFormat": "IRQ"
+            },
+            {
+              "refId": "F",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "100 * rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) / (rate(ssCpuRawUser{nas=\"$nas\"}[5m]) + rate(ssCpuRawNice{nas=\"$nas\"}[5m]) + rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) + rate(ssCpuRawWait{nas=\"$nas\"}[5m]) + rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) + rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) + rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) + rate(ssCpuRawIdle{nas=\"$nas\"}[5m]))",
+              "legendFormat": "SoftIRQ"
+            },
+            {
+              "refId": "G",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "100 * rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) / (rate(ssCpuRawUser{nas=\"$nas\"}[5m]) + rate(ssCpuRawNice{nas=\"$nas\"}[5m]) + rate(ssCpuRawSystem{nas=\"$nas\"}[5m]) + rate(ssCpuRawWait{nas=\"$nas\"}[5m]) + rate(ssCpuRawInterrupt{nas=\"$nas\"}[5m]) + rate(ssCpuRawSoftIRQ{nas=\"$nas\"}[5m]) + rate(ssCpuRawSteal{nas=\"$nas\"}[5m]) + rate(ssCpuRawIdle{nas=\"$nas\"}[5m]))",
+              "legendFormat": "Steal"
             }
           ],
           "fieldConfig": {
             "defaults": {
-              "unit": "bps",
+              "unit": "percent",
               "custom": {
-                "fillOpacity": 10,
-                "showPoints": "never"
-              }
+                "fillOpacity": 25,
+                "showPoints": "never",
+                "lineWidth": 1,
+                "stacking": {
+                  "mode": "normal",
+                  "group": "A"
+                }
+              },
+              "min": 0,
+              "max": 100
             },
             "overrides": []
           },
           "options": {
             "legend": {
-              "displayMode": "list",
-              "placement": "bottom"
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
             },
             "tooltip": {
-              "mode": "multi"
+              "mode": "multi",
+              "sort": "desc"
             }
           }
         },
         {
-          "id": 10,
+          "id": 12,
           "type": "timeseries",
-          "title": "Disk I/O",
+          "title": "Load average",
           "gridPos": {
             "x": 12,
-            "y": 12,
+            "y": 6,
             "w": 12,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "laLoadFloat{nas=\"$nas\"}",
+              "legendFormat": "{{laNames}}"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "max(ssCpuNumCpus{nas=\"$nas\"})",
+              "legendFormat": "CPUs"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "custom": {
+                "fillOpacity": 10,
+                "showPoints": "never",
+                "lineWidth": 1
+              },
+              "min": 0
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "CPUs"
+                },
+                "properties": [
+                  {
+                    "id": "custom.lineStyle",
+                    "value": {
+                      "fill": "dash",
+                      "dash": [
+                        10,
+                        10
+                      ]
+                    }
+                  },
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "fixed",
+                      "fixedColor": "red"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 13,
+          "type": "timeseries",
+          "title": "Memory",
+          "gridPos": {
+            "x": 0,
+            "y": 14,
+            "w": 12,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "(memTotalRealX{nas=\"$nas\"} - memAvailRealX{nas=\"$nas\"} - memBufferX{nas=\"$nas\"} - memCachedX{nas=\"$nas\"}) * 1024",
+              "legendFormat": "Used"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "memBufferX{nas=\"$nas\"} * 1024",
+              "legendFormat": "Buffers"
+            },
+            {
+              "refId": "C",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "memCachedX{nas=\"$nas\"} * 1024",
+              "legendFormat": "Cached"
+            },
+            {
+              "refId": "D",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "memAvailRealX{nas=\"$nas\"} * 1024",
+              "legendFormat": "Free"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "custom": {
+                "fillOpacity": 25,
+                "showPoints": "never",
+                "lineWidth": 1,
+                "stacking": {
+                  "mode": "normal",
+                  "group": "A"
+                }
+              },
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 14,
+          "type": "timeseries",
+          "title": "Swap",
+          "gridPos": {
+            "x": 12,
+            "y": 14,
+            "w": 12,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "(memTotalSwapX{nas=\"$nas\"} - memAvailSwapX{nas=\"$nas\"}) * 1024",
+              "legendFormat": "Used"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "memTotalSwapX{nas=\"$nas\"} * 1024",
+              "legendFormat": "Total"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "custom": {
+                "fillOpacity": 10,
+                "showPoints": "never",
+                "lineWidth": 1
+              },
+              "min": 0
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Total"
+                },
+                "properties": [
+                  {
+                    "id": "custom.fillOpacity",
+                    "value": 0
+                  },
+                  {
+                    "id": "custom.lineStyle",
+                    "value": {
+                      "fill": "dash",
+                      "dash": [
+                        10,
+                        10
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 15,
+          "type": "row",
+          "title": "Storage",
+          "collapsed": false,
+          "gridPos": {
+            "x": 0,
+            "y": 22,
+            "w": 24,
+            "h": 1
+          },
+          "panels": []
+        },
+        {
+          "id": 16,
+          "type": "timeseries",
+          "title": "Volume",
+          "gridPos": {
+            "x": 0,
+            "y": 23,
+            "w": 8,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "raidTotalSize{raidName=~\"Volume.*\",nas=\"$nas\"} - raidFreeSize{raidName=~\"Volume.*\",nas=\"$nas\"}",
+              "legendFormat": "{{raidName}} used"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "raidFreeSize{raidName=~\"Volume.*\",nas=\"$nas\"}",
+              "legendFormat": "{{raidName}} free"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "custom": {
+                "fillOpacity": 25,
+                "showPoints": "never",
+                "lineWidth": 1,
+                "stacking": {
+                  "mode": "normal",
+                  "group": "A"
+                }
+              },
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 17,
+          "type": "timeseries",
+          "title": "Disk throughput",
+          "gridPos": {
+            "x": 8,
+            "y": 23,
+            "w": 8,
             "h": 8
           },
           "datasource": {
@@ -627,29 +1065,148 @@ data:
               "unit": "Bps",
               "custom": {
                 "fillOpacity": 10,
-                "showPoints": "never"
+                "showPoints": "never",
+                "lineWidth": 1
               }
             },
             "overrides": []
           },
           "options": {
             "legend": {
-              "displayMode": "list",
-              "placement": "bottom"
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
             },
             "tooltip": {
-              "mode": "multi"
+              "mode": "multi",
+              "sort": "desc"
             }
           }
         },
         {
-          "id": 11,
+          "id": 18,
           "type": "timeseries",
-          "title": "Disk temperature",
+          "title": "Disk IOPS",
+          "gridPos": {
+            "x": 16,
+            "y": 23,
+            "w": 8,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "rate(storageIOReads{nas=\"$nas\"}[5m])",
+              "legendFormat": "{{storageIODevice}} read"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "-rate(storageIOWrites{nas=\"$nas\"}[5m])",
+              "legendFormat": "{{storageIODevice}} write"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "iops",
+              "custom": {
+                "fillOpacity": 10,
+                "showPoints": "never",
+                "lineWidth": 1
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 19,
+          "type": "timeseries",
+          "title": "Disk busy",
           "gridPos": {
             "x": 0,
-            "y": 20,
-            "w": 12,
+            "y": 31,
+            "w": 8,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "storageIOLA{nas=\"$nas\"}",
+              "legendFormat": "{{storageIODevice}}"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percent",
+              "custom": {
+                "fillOpacity": 10,
+                "showPoints": "never",
+                "lineWidth": 1
+              },
+              "min": 0,
+              "max": 100
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 20,
+          "type": "timeseries",
+          "title": "Temperature",
+          "gridPos": {
+            "x": 8,
+            "y": 31,
+            "w": 8,
             "h": 8
           },
           "datasource": {
@@ -673,7 +1230,7 @@ data:
                 "uid": "${prometheus}"
               },
               "expr": "temperature{nas=\"$nas\"}",
-              "legendFormat": "system"
+              "legendFormat": "System"
             }
           ],
           "fieldConfig": {
@@ -681,29 +1238,35 @@ data:
               "unit": "celsius",
               "custom": {
                 "fillOpacity": 10,
-                "showPoints": "never"
+                "showPoints": "never",
+                "lineWidth": 1
               }
             },
             "overrides": []
           },
           "options": {
             "legend": {
-              "displayMode": "list",
-              "placement": "bottom"
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
             },
             "tooltip": {
-              "mode": "multi"
+              "mode": "multi",
+              "sort": "desc"
             }
           }
         },
         {
-          "id": 12,
-          "type": "timeseries",
-          "title": "Volume used",
+          "id": 21,
+          "type": "table",
+          "title": "Disks",
           "gridPos": {
-            "x": 12,
-            "y": 20,
-            "w": 12,
+            "x": 16,
+            "y": 31,
+            "w": 8,
             "h": 8
           },
           "datasource": {
@@ -717,8 +1280,10 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "raidTotalSize{nas=\"$nas\",raidName=~\"Volume.*\"} - raidFreeSize{nas=\"$nas\",raidName=~\"Volume.*\"}",
-              "legendFormat": "{{raidName}} used"
+              "expr": "max by (diskID) (diskTemperature{nas=\"$nas\"})",
+              "legendFormat": "Temp",
+              "format": "table",
+              "instant": true
             },
             {
               "refId": "B",
@@ -726,16 +1291,334 @@ data:
                 "type": "prometheus",
                 "uid": "${prometheus}"
               },
-              "expr": "raidTotalSize{nas=\"$nas\",raidName=~\"Volume.*\"}",
-              "legendFormat": "{{raidName}} size"
+              "expr": "max by (diskID) (diskStatus{nas=\"$nas\"})",
+              "legendFormat": "Status",
+              "format": "table",
+              "instant": true
+            },
+            {
+              "refId": "C",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "max by (diskID) (diskHealthStatus{nas=\"$nas\"})",
+              "legendFormat": "Health",
+              "format": "table",
+              "instant": true
+            },
+            {
+              "refId": "D",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "max by (diskID) (diskBadSector{nas=\"$nas\"})",
+              "legendFormat": "Bad sectors",
+              "format": "table",
+              "instant": true
             }
           ],
           "fieldConfig": {
             "defaults": {
-              "unit": "bytes",
+              "mappings": []
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Temp"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "celsius"
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Status"
+                },
+                "properties": [
+                  {
+                    "id": "mappings",
+                    "value": [
+                      {
+                        "type": "value",
+                        "options": {
+                          "1": {
+                            "text": "Normal",
+                            "color": "green"
+                          },
+                          "4": {
+                            "text": "Sys partition failed",
+                            "color": "red"
+                          },
+                          "5": {
+                            "text": "Crashed",
+                            "color": "red"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Health"
+                },
+                "properties": [
+                  {
+                    "id": "mappings",
+                    "value": [
+                      {
+                        "type": "value",
+                        "options": {
+                          "1": {
+                            "text": "Normal",
+                            "color": "green"
+                          },
+                          "2": {
+                            "text": "Warning",
+                            "color": "orange"
+                          },
+                          "3": {
+                            "text": "Critical",
+                            "color": "red"
+                          },
+                          "4": {
+                            "text": "Failing",
+                            "color": "red"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true
+          },
+          "transformations": [
+            {
+              "id": "merge",
+              "options": {}
+            },
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "Time": true
+                },
+                "renameByName": {
+                  "diskID": "Disk",
+                  "Value #A": "Temp",
+                  "Value #B": "Status",
+                  "Value #C": "Health",
+                  "Value #D": "Bad sectors"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "type": "row",
+          "title": "Network",
+          "collapsed": false,
+          "gridPos": {
+            "x": 0,
+            "y": 39,
+            "w": 24,
+            "h": 1
+          },
+          "panels": []
+        },
+        {
+          "id": 23,
+          "type": "timeseries",
+          "title": "Throughput",
+          "gridPos": {
+            "x": 0,
+            "y": 40,
+            "w": 8,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "rate(ifHCInOctets{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m]) * 8",
+              "legendFormat": "{{ifName}} in"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "-rate(ifHCOutOctets{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m]) * 8",
+              "legendFormat": "{{ifName}} out"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bps",
               "custom": {
                 "fillOpacity": 10,
-                "showPoints": "never"
+                "showPoints": "never",
+                "lineWidth": 1
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 24,
+          "type": "timeseries",
+          "title": "Packets",
+          "gridPos": {
+            "x": 8,
+            "y": 40,
+            "w": 8,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "rate(ifHCInUcastPkts{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
+              "legendFormat": "{{ifName}} in"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "-rate(ifHCOutUcastPkts{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
+              "legendFormat": "{{ifName}} out"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "pps",
+              "custom": {
+                "fillOpacity": 10,
+                "showPoints": "never",
+                "lineWidth": 1
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 25,
+          "type": "timeseries",
+          "title": "Errors and drops",
+          "gridPos": {
+            "x": 16,
+            "y": 40,
+            "w": 8,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "rate(ifInErrors{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
+              "legendFormat": "{{ifName}} in errors"
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "rate(ifOutErrors{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
+              "legendFormat": "{{ifName}} out errors"
+            },
+            {
+              "refId": "C",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "rate(ifInDiscards{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
+              "legendFormat": "{{ifName}} in drops"
+            },
+            {
+              "refId": "D",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "rate(ifOutDiscards{ifName!~\"lo|sit.*|docker.*\",nas=\"$nas\"}[5m])",
+              "legendFormat": "{{ifName}} out drops"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "pps",
+              "custom": {
+                "fillOpacity": 10,
+                "showPoints": "never",
+                "lineWidth": 1
               },
               "min": 0
             },
@@ -743,21 +1626,91 @@ data:
           },
           "options": {
             "legend": {
-              "displayMode": "list",
-              "placement": "bottom"
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
             },
             "tooltip": {
-              "mode": "multi"
+              "mode": "multi",
+              "sort": "desc"
             }
           }
         },
         {
-          "id": 13,
+          "id": 26,
+          "type": "timeseries",
+          "title": "Connected users",
+          "gridPos": {
+            "x": 0,
+            "y": 48,
+            "w": 24,
+            "h": 8
+          },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${prometheus}"
+              },
+              "expr": "serviceUsers{nas=\"$nas\"} > 0",
+              "legendFormat": "{{serviceName}}"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "custom": {
+                "fillOpacity": 10,
+                "showPoints": "never",
+                "lineWidth": 1
+              },
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "table",
+              "placement": "bottom",
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 27,
+          "type": "row",
+          "title": "Logs",
+          "collapsed": false,
+          "gridPos": {
+            "x": 0,
+            "y": 56,
+            "w": 24,
+            "h": 1
+          },
+          "panels": []
+        },
+        {
+          "id": 28,
           "type": "logs",
           "title": "Hyper Backup",
           "gridPos": {
             "x": 0,
-            "y": 28,
+            "y": 57,
             "w": 24,
             "h": 8
           },
@@ -772,7 +1725,7 @@ data:
                 "type": "loki",
                 "uid": "${loki}"
               },
-              "expr": "{job=\"syslog\", host=\"$nas\"} |~ \"(?i)hyper ?backup|backup task\""
+              "expr": "{job=\"syslog\", host=\"$nas\", app=\"Hyper_Backup\"}"
             }
           ],
           "options": {
@@ -782,12 +1735,12 @@ data:
           }
         },
         {
-          "id": 14,
+          "id": 29,
           "type": "logs",
-          "title": "DSM log",
+          "title": "DSM log (without SMB file events)",
           "gridPos": {
             "x": 0,
-            "y": 36,
+            "y": 65,
             "w": 24,
             "h": 10
           },
@@ -802,7 +1755,7 @@ data:
                 "type": "loki",
                 "uid": "${loki}"
               },
-              "expr": "{job=\"syslog\", host=\"$nas\"}"
+              "expr": "{job=\"syslog\", host=\"$nas\", app!=\"WinFileService\"}"
             }
           ],
           "options": {

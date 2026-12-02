@@ -53,5 +53,6 @@ spec:
             - if_mib
             - ucd_system_stats
             - ucd_memory
+            - ucd_la_table
           additionalMetricsRelabels:
             nas: hangar
