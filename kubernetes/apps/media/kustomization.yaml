@@ -25,3 +25,4 @@ resources:
   - plex/plex-service.yaml
   - plex/plex-deployment.yaml
   - plex/plex-networkpolicy.yaml
+  - remove-audio-track-cronjob.yaml

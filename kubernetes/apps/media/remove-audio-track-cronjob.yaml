@@ -1,0 +1,67 @@
+---
+# One-off: drops the only 44.1 kHz audio track (Hindi E-AC-3), which makes Plex loudness
+# analysis exceed its memory limit. Suspended; run with
+# `kubectl create job --from=cronjob/remove-audio-track`.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: remove-audio-track
+  namespace: media
+spec:
+  suspend: true
+  schedule: "0 0 1 1 *"
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: topology.kubernetes.io/zone
+                        operator: NotIn
+                        values: [pve002]
+          containers:
+            - name: mkvmerge
+              image: alpine:3.22
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 256Mi
+                limits:
+                  memory: 512Mi
+              env:
+                - name: DIR
+                  value: /movies/Inglourious Basterds (2009)
+                - name: FILE
+                  value: Inglourious Basterds (2009) Remux-1080p.mkv
+              command:
+                - sh
+                - -euc
+                - |
+                  apk add --no-cache mkvtoolnix jq >/dev/null
+                  cd "$DIR"
+                  mkvmerge -J "$FILE" > /tmp/src.json
+                  ids=$(jq -r '.tracks[] | select(.type=="audio" and .properties.audio_sampling_frequency==44100) | .id' /tmp/src.json)
+                  [ "$(echo "$ids" | grep -c .)" = 1 ] || { echo "expected exactly one matching track, got: $ids"; exit 1; }
+                  echo "dropping track $ids"
+                  mkvmerge -q -o "$FILE.part" --audio-tracks "!$ids" "$FILE"
+                  mkvmerge -J "$FILE.part" > /tmp/out.json
+                  src_n=$(jq '.tracks | length' /tmp/src.json); out_n=$(jq '.tracks | length' /tmp/out.json)
+                  src_d=$(jq '.container.properties.duration' /tmp/src.json); out_d=$(jq '.container.properties.duration' /tmp/out.json)
+                  echo "tracks $src_n -> $out_n, duration $src_d -> $out_d"
+                  [ "$out_n" = $((src_n - 1)) ] || { echo "track count mismatch"; exit 1; }
+                  [ $(( (src_d - out_d) / 1000000000 )) -eq 0 ] && [ $(( (out_d - src_d) / 1000000000 )) -eq 0 ] || { echo "duration mismatch"; exit 1; }
+                  mv "$FILE" "$FILE.orig"
+                  mv "$FILE.part" "$FILE"
+                  ls -la
+              volumeMounts:
+                - name: movies
+                  mountPath: /movies
+          volumes:
+            - name: movies
+              persistentVolumeClaim:
+                claimName: media-movies
