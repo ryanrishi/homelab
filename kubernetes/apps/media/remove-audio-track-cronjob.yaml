@@ -16,6 +16,10 @@ spec:
       template:
         spec:
           restartPolicy: Never
+          dnsConfig:
+            options:
+              - name: ndots
+                value: "1"
           affinity:
             nodeAffinity:
               requiredDuringSchedulingIgnoredDuringExecution:
