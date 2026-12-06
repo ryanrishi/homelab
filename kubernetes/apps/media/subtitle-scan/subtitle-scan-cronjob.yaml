@@ -1,0 +1,69 @@
+---
+# One-off: extracts every English or unlabeled subtitle track in the movie library, records
+# its event timestamps, and renders sample frames of image subtitles, so tracks can be checked
+# for language and coverage. Results stay in the pod for `kubectl cp` until it exits.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: subtitle-scan
+  namespace: media
+spec:
+  schedule: "0 1 7 12 *"
+  timeZone: America/New_York
+  startingDeadlineSeconds: 3600
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          dnsConfig:
+            options:
+              - name: ndots
+                value: "1"
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: topology.kubernetes.io/zone
+                        operator: NotIn
+                        values: [pve002]
+          containers:
+            - name: scan
+              image: alpine:3.22
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+              command:
+                - sh
+                - -euc
+                - |
+                  apk add --no-cache ffmpeg python3 >/dev/null
+                  python3 /scan/scan.py /movies /out
+                  tar -C /out -czf /out.tgz .
+                  ls -la /out.tgz
+                  sleep 86400
+              volumeMounts:
+                - name: movies
+                  mountPath: /movies
+                  readOnly: true
+                - name: scan
+                  mountPath: /scan
+                - name: out
+                  mountPath: /out
+          volumes:
+            - name: movies
+              persistentVolumeClaim:
+                claimName: media-movies
+                readOnly: true
+            - name: scan
+              configMap:
+                name: subtitle-scan
+            - name: out
+              emptyDir:
+                sizeLimit: 2Gi

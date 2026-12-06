@@ -29,3 +29,8 @@ resources:
   - exporters/plex-exporter.yaml
   - exporters/exportarr.yaml
   - exporters/prometheus-rules.yaml
+  - subtitle-scan/subtitle-scan-cronjob.yaml
+configMapGenerator:
+  - name: subtitle-scan
+    files:
+      - subtitle-scan/scan.py
