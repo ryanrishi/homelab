@@ -16,6 +16,8 @@ resources:
   - sonarr/sonarr-deployment.yaml
   - ombi/ombi-pvc.yaml
   - ombi/ombi-deployment.yaml
+  - seerr/seerr-pvc.yaml
+  - seerr/seerr-deployment.yaml
   - byparr/byparr-deployment.yaml
   - sabnzbd/sabnzbd-pvc.yaml
   - sabnzbd/sabnzbd-deployment.yaml

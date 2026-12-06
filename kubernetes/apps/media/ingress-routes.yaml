@@ -36,6 +36,13 @@ spec:
           port: 3579
       middlewares:
         - name: security-headers
+    - match: Host(`seerr.${SECRET_MEDIA_DOMAIN}`)
+      kind: Rule
+      services:
+        - name: seerr
+          port: 5055
+      middlewares:
+        - name: security-headers
     - match: Host(`${SECRET_MEDIA_DOMAIN}`) && PathPrefix(`/sab`)
       kind: Rule
       services:
