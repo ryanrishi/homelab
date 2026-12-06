@@ -7,7 +7,7 @@ tested before they reach the running cluster, and how to recover when one goes b
 
 Every app here except byparr runs as a single replica with `strategy: Recreate` and a
 ReadWriteOnce Longhorn config volume. byparr keeps no state, so none of this applies to
-it. Sonarr, Radarr, Prowlarr and Ombi migrate their config database the first time a new
+it. Sonarr, Radarr, Prowlarr and Seerr migrate their config database the first time a new
 version starts.
 
 **That migration is one way.** If you revert the image tag afterwards, the old binary

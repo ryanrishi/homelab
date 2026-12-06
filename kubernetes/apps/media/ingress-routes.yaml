@@ -29,13 +29,6 @@ spec:
           port: 9696
       middlewares:
         - name: security-headers
-    - match: Host(`${SECRET_MEDIA_DOMAIN}`) && PathPrefix(`/ombi`)
-      kind: Rule
-      services:
-        - name: ombi
-          port: 3579
-      middlewares:
-        - name: security-headers
     - match: Host(`seerr.${SECRET_MEDIA_DOMAIN}`)
       kind: Rule
       services:
