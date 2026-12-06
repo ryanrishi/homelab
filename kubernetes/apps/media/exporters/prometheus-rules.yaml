@@ -1,0 +1,28 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: plex
+  namespace: media
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: plex
+      rules:
+        - alert: PlexUnreachable
+          expr: plex_http_reachable == 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Plex does not answer
+            description: plex-exporter has not reached the Plex API for 10 minutes.
+        - alert: PlexExporterDown
+          expr: up{job="media/plex-exporter"} == 0 or absent(up{job="media/plex-exporter"})
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: plex-exporter is not scraped
+            description: Prometheus has no successful scrape of plex-exporter for 15 minutes, so PlexUnreachable cannot fire.

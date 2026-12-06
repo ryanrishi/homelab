@@ -19,4 +19,6 @@ resources:
   - snmp-exporter-release.yaml
   - synology-rules.yaml
   - synology-dashboard.yaml
+  - plex-dashboard.yaml
+  - media-apps-dashboard.yaml
   - alloy-syslog-service.yaml

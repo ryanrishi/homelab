@@ -1,0 +1,74 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plex-exporter
+  namespace: media
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: plex-exporter
+  template:
+    metadata:
+      labels:
+        app: plex-exporter
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: plex-exporter
+          image: ghcr.io/cplieger/plex-exporter:v5.1.2
+          env:
+            - name: PLEX_URL
+              value: http://plex:32400
+            - name: PLEX_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: media-exporters
+                  key: PLEX_TOKEN
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - containerPort: 9594
+              name: metrics
+          resources:
+            requests:
+              memory: 64Mi
+              cpu: 10m
+            limits:
+              memory: 128Mi
+              cpu: 200m
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9594
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 9594
+            periodSeconds: 30
+            timeoutSeconds: 5
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: plex-exporter
+  namespace: media
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: plex-exporter
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 30s
+      metricRelabelings:
+        - action: labeldrop
+          regex: (pod|endpoint|container)

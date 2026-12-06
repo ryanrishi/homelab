@@ -1,0 +1,222 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exportarr
+  namespace: media
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exportarr
+  template:
+    metadata:
+      labels:
+        app: exportarr
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: radarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: ["radarr"]
+          env:
+            - name: PORT
+              value: "9707"
+            - name: URL
+              value: http://radarr:7878/radarr
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: media-exporters
+                  key: RADARR_API_KEY
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - containerPort: 9707
+              name: radarr
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 5m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9707
+            periodSeconds: 30
+        - name: sonarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: ["sonarr"]
+          env:
+            - name: PORT
+              value: "9708"
+            - name: URL
+              value: http://sonarr:8989/sonarr
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: media-exporters
+                  key: SONARR_API_KEY
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - containerPort: 9708
+              name: sonarr
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 5m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9708
+            periodSeconds: 30
+        - name: prowlarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: ["prowlarr"]
+          env:
+            - name: PORT
+              value: "9709"
+            - name: URL
+              value: http://prowlarr:9696/prowlarr
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: media-exporters
+                  key: PROWLARR_API_KEY
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - containerPort: 9709
+              name: prowlarr
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 5m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9709
+            periodSeconds: 30
+        - name: bazarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: ["bazarr"]
+          env:
+            - name: PORT
+              value: "9710"
+            - name: URL
+              value: http://bazarr:6767/bazarr
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: media-exporters
+                  key: BAZARR_API_KEY
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - containerPort: 9710
+              name: bazarr
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 5m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9710
+            periodSeconds: 30
+        - name: sabnzbd
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: ["sabnzbd"]
+          env:
+            - name: PORT
+              value: "9711"
+            - name: URL
+              value: http://sabnzbd:8080
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: media-exporters
+                  key: SABNZBD_API_KEY
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - containerPort: 9711
+              name: sabnzbd
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 5m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9711
+            periodSeconds: 30
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: exportarr
+  namespace: media
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: exportarr
+  podMetricsEndpoints:
+    - port: radarr
+      interval: 60s
+      metricRelabelings:
+        - action: labeldrop
+          regex: (pod|endpoint|container)
+    - port: sonarr
+      interval: 60s
+      metricRelabelings:
+        - action: labeldrop
+          regex: (pod|endpoint|container)
+    - port: prowlarr
+      interval: 60s
+      metricRelabelings:
+        - action: labeldrop
+          regex: (pod|endpoint|container)
+    - port: bazarr
+      interval: 60s
+      metricRelabelings:
+        - action: labeldrop
+          regex: (pod|endpoint|container)
+    - port: sabnzbd
+      interval: 60s
+      metricRelabelings:
+        - action: labeldrop
+          regex: (pod|endpoint|container)
