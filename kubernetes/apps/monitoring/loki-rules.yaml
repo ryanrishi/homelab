@@ -60,6 +60,7 @@ data:
             expr: >-
               sum by (host, task) (count_over_time({job="syslog", app="Hyper_Backup"}
                 |~ "(?i)fail|partially|error|exception|cancel"
+                !~ "(?i)no error was found"
                 | regexp `\[(?P<task>[^\]\[]+)\] [A-Z]` [1h])) > 0
             labels:
               severity: warning
