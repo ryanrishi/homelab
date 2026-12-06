@@ -16,6 +16,8 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
       containers:
         - name: plex-exporter
           image: ghcr.io/cplieger/plex-exporter:v5.1.2
