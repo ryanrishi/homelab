@@ -20,6 +20,10 @@ spec:
         lab.ryanrishi.com/longhorn-enabled: "true"
       securityContext:
         fsGroup: 1000
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
       containers:
         - name: seerr
           image: ghcr.io/seerr-team/seerr:v3.5.2
