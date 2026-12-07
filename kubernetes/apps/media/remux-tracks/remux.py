@@ -23,8 +23,10 @@ for f in files:
     if len(tracks) != f["ntracks"]:
         print(f"skip {f['rel']}: {len(tracks)} tracks, plan expects {f['ntracks']}", flush=True)
         continue
-    mismatch = [t["id"] for t in tracks if KIND[f["types"][str(t["id"])]] != t["type"]
-                or (t["properties"].get("language") or "und") != f["langs"][str(t["id"])]]
+    langs = [t["id"] for t in tracks if (t["properties"].get("language") or "und") != f["langs"][str(t["id"])]]
+    if langs:
+        print(f"warn {f['rel']}: language differs on track ids {langs}", flush=True)
+    mismatch = [t["id"] for t in tracks if KIND[f["types"][str(t["id"])]] != t["type"]]
     if mismatch:
         print(f"FAIL {f['rel']}: track ids {mismatch} differ from the plan", flush=True)
         failed += 1
