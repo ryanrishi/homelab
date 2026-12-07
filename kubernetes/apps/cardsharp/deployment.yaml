@@ -1,0 +1,68 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cardsharp
+  namespace: cardsharp
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: cardsharp
+  template:
+    metadata:
+      labels:
+        app: cardsharp
+    spec:
+      nodeSelector:
+        lab.ryanrishi.com/longhorn-enabled: "true"
+      securityContext:
+        fsGroup: 1000
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
+      containers:
+        - name: cardsharp
+          image: ghcr.io/ryanrishi/cardsharp:sha-499e058f1f2350482bae5e641df5f16550aa13c7
+          envFrom:
+            - secretRef:
+                name: cardsharp-secrets
+          env:
+            - name: TZ
+              value: America/New_York
+            - name: PLAID_ENV
+              value: production
+            - name: APP_BASE_URL
+              value: http://cardsharp.${SECRET_MEDIA_DOMAIN}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 25m
+            limits:
+              memory: 512Mi
+              cpu: 500m
+          ports:
+            - containerPort: 3000
+              name: http
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: cardsharp-data
