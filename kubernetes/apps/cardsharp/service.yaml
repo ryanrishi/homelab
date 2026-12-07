@@ -4,11 +4,13 @@ kind: Service
 metadata:
   name: cardsharp
   namespace: cardsharp
+  annotations:
+    metallb.io/loadBalancerIPs: ${SVC_CARDSHARP_IP}
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   selector:
     app: cardsharp
   ports:
     - name: http
-      port: 3000
+      port: 80
       targetPort: 3000

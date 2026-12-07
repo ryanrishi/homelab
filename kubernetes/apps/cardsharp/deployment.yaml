@@ -36,7 +36,7 @@ spec:
             - name: PLAID_ENV
               value: production
             - name: APP_BASE_URL
-              value: http://cardsharp.${SECRET_MEDIA_DOMAIN}
+              value: http://${SVC_CARDSHARP_IP}
           volumeMounts:
             - name: data
               mountPath: /data
