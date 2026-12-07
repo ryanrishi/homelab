@@ -26,7 +26,7 @@ spec:
             value: "1"
       containers:
         - name: cardsharp
-          image: ghcr.io/ryanrishi/cardsharp:sha-499e058f1f2350482bae5e641df5f16550aa13c7
+          image: ghcr.io/ryanrishi/cardsharp:sha-763094f0bcecbd1b310c455a4baf48dd5e7bd257
           envFrom:
             - secretRef:
                 name: cardsharp-secrets
