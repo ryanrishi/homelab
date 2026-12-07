@@ -29,3 +29,8 @@ resources:
   - exporters/plex-exporter.yaml
   - exporters/exportarr.yaml
   - exporters/prometheus-rules.yaml
+  - remux-tracks/remux-tracks-cronjob.yaml
+configMapGenerator:
+  - name: remux-tracks
+    files:
+      - remux-tracks/remux.py

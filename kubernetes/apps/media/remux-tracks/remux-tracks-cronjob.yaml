@@ -1,0 +1,57 @@
+---
+# One-off: removes unwanted audio and subtitle tracks from movies, one batch per run, as listed in
+# a plan file on the movies volume. The original stays beside each file as `.orig`.
+# Suspended; run with `kubectl create job --from=cronjob/remux-tracks <name>`.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: remux-tracks
+  namespace: media
+spec:
+  suspend: true
+  schedule: "0 0 1 1 *"
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          dnsConfig:
+            options:
+              - name: ndots
+                value: "1"
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: topology.kubernetes.io/zone
+                        operator: NotIn
+                        values: [pve002]
+          containers:
+            - name: remux
+              image: alpine:3.22
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 256Mi
+                limits:
+                  memory: 1Gi
+              command:
+                - sh
+                - -euc
+                - |
+                  apk add --no-cache mkvtoolnix python3 >/dev/null
+                  python3 /remux/remux.py /movies /movies/.remux-plan.json
+              volumeMounts:
+                - name: movies
+                  mountPath: /movies
+                - name: remux
+                  mountPath: /remux
+          volumes:
+            - name: movies
+              persistentVolumeClaim:
+                claimName: media-movies
+            - name: remux
+              configMap:
+                name: remux-tracks
