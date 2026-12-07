@@ -30,7 +30,7 @@ spec:
                         values: [pve002]
           containers:
             - name: remux
-              image: alpine:3.22
+              image: alpine:3.25
               resources:
                 requests:
                   cpu: 500m
