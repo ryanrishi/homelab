@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cardsharp
+  namespace: cardsharp
+  annotations:
+    metallb.io/loadBalancerIPs: ${SVC_CARDSHARP_IP}
+spec:
+  type: LoadBalancer
+  selector:
+    app: cardsharp
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
