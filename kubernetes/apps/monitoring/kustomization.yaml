@@ -21,4 +21,5 @@ resources:
   - synology-dashboard.yaml
   - plex-dashboard.yaml
   - media-apps-dashboard.yaml
+  - email-organizer-dashboard.yaml
   - alloy-syslog-service.yaml
