@@ -118,7 +118,7 @@ data:
                 "uid": "${loki}"
               },
               "refId": "A",
-              "expr": "sum(sum_over_time({namespace=\"email-organizer\", container=\"email-organizer\"} |= \"Found \" | regexp `Found (?P<count>\\d+) new messages for (?P<account>\\S+)` | unwrap count [$__range]))",
+              "expr": "sum(sum_over_time({namespace=\"email-organizer\", container=\"email-organizer\"} |= \"Found \" | regexp `Found (?P<count>\\d+) new messages for (?P<account>\\S+)` | unwrap count | __error__=\"\" [$__range]))",
               "queryType": "instant"
             }
           ],
@@ -303,7 +303,7 @@ data:
                 "uid": "${loki}"
               },
               "refId": "A",
-              "expr": "sum by (account) (sum_over_time({namespace=\"email-organizer\", container=\"email-organizer\"} |= \"Found \" | regexp `Found (?P<count>\\d+) new messages for (?P<account>\\S+)` | unwrap count [$__interval]))",
+              "expr": "sum by (account) (sum_over_time({namespace=\"email-organizer\", container=\"email-organizer\"} |= \"Found \" | regexp `Found (?P<count>\\d+) new messages for (?P<account>\\S+)` | unwrap count | __error__=\"\" [$__interval]))",
               "queryType": "range",
               "legendFormat": "{{account}}"
             }
