@@ -13,7 +13,7 @@ spec:
   chart:
     spec:
       chart: email-organizer
-      version: "0.2.5"
+      version: "0.2.6"
       sourceRef:
         kind: HelmRepository
         name: email-organizer
@@ -39,7 +39,7 @@ spec:
           rules:
             classify_recruiter: true
       openai:
-        model: gpt-4o-mini
+        model: gpt-6-luna
   # Pin to agent nodes so the Alloy DaemonSet (agent-only) ships logs to Loki.
   # The chart exposes no nodeSelector, so patch the rendered CronJob.
   postRenderers:
