@@ -21,6 +21,10 @@ resources:
   - sabnzbd/sabnzbd-deployment.yaml
   - bazarr/bazarr-pvc.yaml
   - bazarr/bazarr-deployment.yaml
+  - shelfmark/shelfmark-pvc.yaml
+  - shelfmark/shelfmark-deployment.yaml
+  - calibre-web/calibre-web-pvc.yaml
+  - calibre-web/calibre-web-deployment.yaml
   - plex/plex-pvc.yaml
   - plex/plex-service.yaml
   - plex/plex-deployment.yaml

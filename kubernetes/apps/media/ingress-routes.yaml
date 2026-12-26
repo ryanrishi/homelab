@@ -51,3 +51,17 @@ spec:
           port: 6767
       middlewares:
         - name: security-headers
+    - match: Host(`shelfmark.${SECRET_MEDIA_DOMAIN}`)
+      kind: Rule
+      services:
+        - name: shelfmark
+          port: 8084
+      middlewares:
+        - name: security-headers
+    - match: Host(`books.${SECRET_MEDIA_DOMAIN}`)
+      kind: Rule
+      services:
+        - name: calibre-web
+          port: 8083
+      middlewares:
+        - name: security-headers

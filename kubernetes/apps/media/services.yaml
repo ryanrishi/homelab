@@ -82,3 +82,31 @@ spec:
     - name: http
       port: 6767
       targetPort: 6767
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shelfmark
+  namespace: media
+spec:
+  type: ClusterIP
+  selector:
+    app: shelfmark
+  ports:
+    - name: http
+      port: 8084
+      targetPort: 8084
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: calibre-web
+  namespace: media
+spec:
+  type: ClusterIP
+  selector:
+    app: calibre-web
+  ports:
+    - name: http
+      port: 8083
+      targetPort: 8083
