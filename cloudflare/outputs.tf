@@ -1,7 +1,7 @@
 # Output the tunnel token (needed for cloudflared deployment)
 output "tunnel_token" {
   description = "Tunnel token for cloudflared (sensitive - use for k8s secret)"
-  value       = cloudflare_zero_trust_tunnel_cloudflared.homeassistant.tunnel_token
+  value       = data.cloudflare_zero_trust_tunnel_cloudflared_token.homeassistant.token
   sensitive   = true
 }
 

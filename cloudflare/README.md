@@ -56,9 +56,9 @@ This token will be used in the k8s cloudflared deployment (SOPS-encrypted secret
 
 ## Resources Created
 
-- **cloudflare_tunnel**: The tunnel infrastructure
-- **cloudflare_tunnel_config**: Routes traffic from public domain to internal Home Assistant
-- **cloudflare_record**: DNS CNAME record pointing to the tunnel
+- **cloudflare_zero_trust_tunnel_cloudflared**: The tunnel infrastructure
+- **cloudflare_zero_trust_tunnel_cloudflared_config**: Routes traffic from public domain to internal Home Assistant
+- **cloudflare_dns_record**: DNS CNAME record pointing to the tunnel
 
 ## Outputs
 
