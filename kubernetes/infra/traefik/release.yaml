@@ -14,7 +14,7 @@ spec:
   chart:
     spec:
       chart: traefik
-      version: 42.x
+      version: 43.x
       sourceRef:
         kind: HelmRepository
         name: traefik
