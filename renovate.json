@@ -45,6 +45,18 @@
       "minimumReleaseAge": "3 days"
     },
     {
+      "description": "These registries give no release timestamp, and Renovate holds an update without one forever by default.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/**",
+        "lscr.io/**",
+        "quay.io/**"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Offer one chart major at a time. A jump across many majors skips the intermediate releases some upgrades depend on, and is too large to review or revert.",
       "matchDatasources": [
         "helm"
