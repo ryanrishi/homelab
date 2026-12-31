@@ -1,0 +1,24 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: borg
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: borg
+      rules:
+        # Pushgateway loses its metrics when its pod restarts, so look back to the last push.
+        - alert: BorgBackupStale
+          expr: time() - last_over_time(borg_last_success_timestamp_seconds[7d]) > 3 * 86400
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: No recent borg backup from the laptop to {{ $labels.target }}
+            description: >-
+              The last reported success was {{ $value | humanizeDuration }} ago. The laptop is off or
+              away from home, the NAS is unreachable, or the backup fails. Run
+              ~/.config/borg/status.sh on the laptop.
