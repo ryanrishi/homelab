@@ -20,7 +20,7 @@ spec:
         runAsGroup: 65532
       containers:
         - name: plex-exporter
-          image: ghcr.io/cplieger/plex-exporter:v5.1.2
+          image: ghcr.io/cplieger/plex-exporter:v5.1.5
           env:
             - name: PLEX_URL
               value: http://plex:32400
